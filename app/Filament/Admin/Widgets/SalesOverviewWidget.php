@@ -16,24 +16,24 @@ class SalesOverviewWidget extends BaseWidget
         $metrics = $analyticsService->getSalesMetrics();
 
         return [
-            Stat::make('Total Revenue', '$' . number_format($metrics['total_revenue'], 2))
-                ->description($metrics['revenue_growth'] >= 0 
-                    ? $metrics['revenue_growth'] . '% increase' 
-                    : abs($metrics['revenue_growth']) . '% decrease')
+            Stat::make(__('admin.total_revenue'), format_price($metrics['total_revenue']))
+                ->description($metrics['revenue_growth'] >= 0
+                    ? $metrics['revenue_growth'].'٪ رشد'
+                    : abs($metrics['revenue_growth']).'٪ کاهش')
                 ->descriptionIcon($metrics['revenue_growth'] >= 0 ? 'heroicon-m-arrow-trending-up' : 'heroicon-m-arrow-trending-down')
                 ->color($metrics['revenue_growth'] >= 0 ? 'success' : 'danger')
                 ->chart([7, 3, 4, 5, 6, 3, 5, 3]),
             
-            Stat::make('Total Orders', number_format($metrics['order_count']))
-                ->description($metrics['order_growth'] >= 0 
-                    ? $metrics['order_growth'] . '% increase' 
-                    : abs($metrics['order_growth']) . '% decrease')
+            Stat::make(__('admin.total_orders'), number_format($metrics['order_count']))
+                ->description($metrics['order_growth'] >= 0
+                    ? $metrics['order_growth'].'٪ رشد'
+                    : abs($metrics['order_growth']).'٪ کاهش')
                 ->descriptionIcon($metrics['order_growth'] >= 0 ? 'heroicon-m-arrow-trending-up' : 'heroicon-m-arrow-trending-down')
                 ->color($metrics['order_growth'] >= 0 ? 'success' : 'danger')
                 ->chart([7, 3, 4, 5, 6, 3, 5, 3]),
             
-            Stat::make('Average Order Value', '$' . number_format($metrics['avg_order_value'], 2))
-                ->description('Last 30 days')
+            Stat::make(__('admin.average_order_value'), format_price($metrics['avg_order_value']))
+                ->description('۳۰ روز گذشته')
                 ->descriptionIcon('heroicon-m-shopping-cart')
                 ->color('primary')
                 ->chart([7, 3, 4, 5, 6, 3, 5, 3]),

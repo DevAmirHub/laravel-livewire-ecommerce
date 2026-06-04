@@ -1,0 +1,26 @@
+<?php
+
+return [
+    'profile' => 'پروفایل',
+    'dashboard' => 'داشبورد',
+    'products' => 'محصولات',
+    'product' => 'محصول',
+    'categories' => 'دسته‌بندی‌ها',
+    'category' => 'دسته‌بندی',
+    'orders' => 'سفارش‌ها',
+    'order' => 'سفارش',
+    'order_id' => 'شناسه سفارش',
+    'customer' => 'مشتری',
+    'date' => 'تاریخ',
+    'total' => 'جمع',
+    'payment' => 'پرداخت',
+    'shipping' => 'ارسال',
+    'recent_orders' => 'سفارش‌های اخیر',
+    'total_orders' => 'تعداد سفارش‌ها',
+    'total_revenue' => 'درآمد کل',
+    'total_revenue' => 'درآمد کل',
+    'average_order_value' => 'میانگین ارزش سفارش',
+    'active' => 'فعال',
+    'tax_rates' => 'نرخ‌های مالیات',
+    'navigation_group_administration' => 'مدیریت',
+];

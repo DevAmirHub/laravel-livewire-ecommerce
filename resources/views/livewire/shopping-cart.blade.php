@@ -1,18 +1,14 @@
-<div class="shopping-cart">
-    <h2 class="mb-4">Shopping Cart</h2>
+<div class="shopping-cart container mx-auto px-4 py-8">
+    <h2 class="text-2xl font-bold mb-4">{{ __('shop.cart.title') }}</h2>
     @if (session()->has('error'))
-        <div class="alert alert-danger">
-            {{ session('error') }}
-        </div>
+        <div class="alert alert-danger mb-4">{{ session('error') }}</div>
     @endif
     @if (session()->has('success'))
-        <div class="alert alert-success">
-            {{ session('success') }}
-        </div>
+        <div class="alert alert-success mb-4">{{ session('success') }}</div>
     @endif
     @if($errors->any())
-        <div class="alert alert-danger">
-            <ul>
+        <div class="alert alert-danger mb-4">
+            <ul class="list-disc pe-4">
                 @foreach ($errors->all() as $error)
                     <li>{{ $error }}</li>
                 @endforeach
@@ -21,98 +17,76 @@
     @endif
 
     @if(count($items) > 0)
-        <div class="card mb-4">
-            <div class="card-body p-0">
-                <div class="table-responsive">
-                    <table class="table table-hover mb-0">
-                        <thead class="bg-light">
-                            <tr>
-                                <th>Product</th>
-                                <th>Price</th>
-                                <th>Quantity</th>
-                                <th>Total</th>
-                                <th>Action</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach($items as $id => $item)
-                                <tr>
-                                    <td>
-                                        <div class="d-flex align-items-center">
-                                            @if(isset($item['image']))
-                                                <img src="{{ $item['image'] }}" alt="{{ $item['name'] }}" class="img-thumbnail mr-3" style="width: 50px; height: 50px; object-fit: cover;">
-                                            @endif
-                                            <div>
-                                                <h6 class="mb-0">{{ $item['name'] }}</h6>
-                                                @if($item['is_downloadable'])
-                                                    <span class="badge bg-info text-white">Digital</span>
-                                                @endif
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td>${{ number_format($item['price'], 2) }}</td>
-                                    <td>
-                                        <div class="input-group" style="width: 120px;">
-                                            <button class="btn btn-outline-secondary btn-sm" wire:click="updateQuantity('{{ $id }}', {{ max(1, $item['quantity'] - 1) }})">-</button>
-                                            <input type="number" class="form-control form-control-sm text-center" wire:model.lazy="items.{{ $id }}.quantity" wire:change="updateQuantity('{{ $id }}', $event.target.value)" min="1">
-                                            <button class="btn btn-outline-secondary btn-sm" wire:click="updateQuantity('{{ $id }}', {{ $item['quantity'] + 1 }})">+</button>
-                                        </div>
-                                    </td>
-                                    <td>${{ number_format($item['price'] * $item['quantity'], 2) }}</td>
-                                    <td>
-                                        <button class="btn btn-sm btn-danger" wire:click="removeItem('{{ $id }}')">
-                                            <i class="fa fa-trash"></i> Remove
-                                        </button>
-                                    </td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-                </div>
-            </div>
+        <div class="overflow-x-auto bg-white rounded-lg shadow mb-6">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-4 py-3 text-start text-sm font-medium text-gray-700">{{ __('shop.cart.product') }}</th>
+                        <th class="px-4 py-3 text-start text-sm font-medium text-gray-700">{{ __('shop.cart.price') }}</th>
+                        <th class="px-4 py-3 text-start text-sm font-medium text-gray-700">{{ __('shop.cart.quantity') }}</th>
+                        <th class="px-4 py-3 text-start text-sm font-medium text-gray-700">{{ __('shop.cart.total') }}</th>
+                        <th class="px-4 py-3 text-start text-sm font-medium text-gray-700">{{ __('shop.cart.action') }}</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200">
+                    @foreach($items as $id => $item)
+                        <tr>
+                            <td class="px-4 py-3">
+                                <div class="flex items-center gap-3">
+                                    @if(isset($item['image']))
+                                        <img src="{{ $item['image'] }}" alt="{{ $item['name'] }}" class="w-12 h-12 object-cover rounded">
+                                    @endif
+                                    <div>
+                                        <h6 class="font-medium">{{ $item['name'] }}</h6>
+                                        @if($item['is_downloadable'] ?? false)
+                                            <span class="text-xs text-blue-600">{{ __('shop.cart.digital') }}</span>
+                                        @endif
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-4 py-3">{{ format_price($item['price']) }}</td>
+                            <td class="px-4 py-3">
+                                <div class="flex items-center gap-1">
+                                    <button type="button" class="btn btn-secondary btn-sm" wire:click="updateQuantity('{{ $id }}', {{ max(1, $item['quantity'] - 1) }})">-</button>
+                                    <input type="number" class="w-16 text-center border rounded" wire:model.lazy="items.{{ $id }}.quantity" wire:change="updateQuantity('{{ $id }}', $event.target.value)" min="1">
+                                    <button type="button" class="btn btn-secondary btn-sm" wire:click="updateQuantity('{{ $id }}', {{ $item['quantity'] + 1 }})">+</button>
+                                </div>
+                            </td>
+                            <td class="px-4 py-3">{{ format_price($item['price'] * $item['quantity']) }}</td>
+                            <td class="px-4 py-3">
+                                <button type="button" class="btn btn-sm text-red-600" wire:click="removeItem('{{ $id }}')">{{ __('shop.cart.remove') }}</button>
+                            </td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
         </div>
 
-        <div class="row">
-            <div class="col-md-6">
-                <button class="btn btn-outline-secondary" wire:click="clearCart">
-                    <i class="fa fa-trash"></i> Clear Cart
-                </button>
-            </div>
-            <div class="col-md-6">
-                <div class="card">
-                    <div class="card-body">
-                        <h5 class="card-title">Order Summary</h5>
-                        <div class="d-flex justify-content-between mb-2">
-                            <span>Subtotal:</span>
-                            <strong>${{ number_format($this->calculateTotal(), 2) }}</strong>
-                        </div>
-                        <div class="d-flex justify-content-between mb-3">
-                            <span>Shipping:</span>
-                            <span>Calculated at checkout</span>
-                        </div>
-                        <hr>
-                        <div class="d-flex justify-content-between mb-3">
-                            <span>Total:</span>
-                            <strong>${{ number_format($this->calculateTotal(), 2) }}</strong>
-                        </div>
-                        <div class="d-grid">
-                            <a href="{{ route('checkout.initiate') }}" class="btn btn-primary">
-                                Proceed to Checkout
-                            </a>
-                        </div>
-                    </div>
+        <div class="flex flex-col md:flex-row justify-between gap-6">
+            <button type="button" class="btn btn-secondary" wire:click="clearCart">{{ __('shop.cart.clear') }}</button>
+            <div class="bg-white rounded-lg shadow p-6 md:max-w-sm w-full">
+                <h5 class="text-lg font-semibold mb-4">{{ __('shop.cart.order_summary') }}</h5>
+                <div class="flex justify-between mb-2">
+                    <span>{{ __('shop.cart.subtotal') }}:</span>
+                    <strong>{{ format_price($this->calculateTotal()) }}</strong>
                 </div>
+                <div class="flex justify-between mb-3 text-gray-600">
+                    <span>{{ __('checkout.shipping') }}:</span>
+                    <span>{{ __('shop.cart.shipping_calc') }}</span>
+                </div>
+                <hr class="my-3">
+                <div class="flex justify-between mb-4">
+                    <span>{{ __('shop.cart.total') }}:</span>
+                    <strong>{{ format_price($this->calculateTotal()) }}</strong>
+                </div>
+                <a href="{{ route('checkout.initiate') }}" class="btn btn-primary w-full text-center">{{ __('shop.cart.proceed_checkout') }}</a>
             </div>
         </div>
     @else
-        <div class="card">
-            <div class="card-body text-center py-5">
-                <h4>Your cart is empty</h4>
-                <p class="mb-4">Looks like you haven't added any products to your cart yet.</p>
-                <a href="{{ route('products.index') }}" class="btn btn-primary">
-                    Continue Shopping
-                </a>
-            </div>
+        <div class="bg-white rounded-lg shadow p-8 text-center">
+            <h4 class="text-xl font-semibold mb-2">{{ __('shop.cart.empty') }}</h4>
+            <p class="text-gray-600 mb-4">{{ __('shop.cart.empty_hint') }}</p>
+            <a href="{{ route('products.index') }}" class="btn btn-primary">{{ __('shop.cart.continue_shopping') }}</a>
         </div>
     @endif
 </div>

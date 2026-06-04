@@ -4,7 +4,17 @@
 @import '@fortawesome/fontawesome-free/css/solid';
 @import '@fortawesome/fontawesome-free/css/brands';
 
+@font-face {
+    font-family: 'IRANSans';
+    font-style: normal;
+    font-weight: normal;
+    font-display: swap;
+    src: url('/fonts/iranSans/IRANSans-web.woff') format('woff');
+}
 
+html[dir='rtl'] body {
+    font-family: 'IRANSans', Tahoma, 'Segoe UI', sans-serif;
+}
 
 /* Custom CSS Variables for Design System */
 :root {

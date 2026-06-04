@@ -13,33 +13,25 @@ class MenuSeeder extends Seeder
     {
         $menus = [
             'main' => [
-                'name' => 'Main Navigation',
+                'name' => 'منوی اصلی',
                 'items' => [
                     [
-                        'name' => 'All Products',
+                        'name' => 'همه محصولات',
                         'type' => 'route',
                         'route' => 'products.index',
                     ],
                     ...$this->categoryItems([
-                        'electronics',
-                        'clothing',
-                        'home',
-                        'books',
-                        'beauty',
-                        'sports',
-                        'toys',
+                        'laptops',
+                        'smartphones',
+                        'headphones',
+                        'earbuds',
+                        'computer-accessories',
+                        'tablets',
+                        'monitors',
+                        'software',
                     ]),
                 ],
             ],
-
-            // Example future menu:
-            // 'footer' => [
-            //     'name' => 'Footer Menu',
-            //     'items' => [
-            //         ['name' => 'Contact', 'type' => 'link', 'url' => '/contact'],
-            //         ['name' => 'Categories', 'type' => 'route', 'route' => 'categories.index'],
-            //     ],
-            // ],
         ];
 
         foreach ($menus as $slug => $definition) {
@@ -79,24 +71,23 @@ class MenuSeeder extends Seeder
             ->all();
     }
 
-    private function createMenuItem(int $menuId, array $menuData, ?int $parentId = null): void
+    private function createMenuItem(int $menuId, array $data, ?int $parentId = null): void
     {
-        $children = $menuData['children'] ?? [];
-        unset($menuData['children']);
+        $item = MenuItem::query()->create([
+            'menu_id' => $menuId,
+            'parent_id' => $parentId,
+            'name' => $data['name'],
+            'type' => $data['type'],
+            'route' => $data['route'] ?? null,
+            'route_parameters' => $data['route_parameters'] ?? [],
+            'url' => $data['url'] ?? null,
+            'menuable_type' => $data['menuable_type'] ?? null,
+            'menuable_id' => $data['menuable_id'] ?? null,
+            'use_menuable_name' => $data['use_menuable_name'] ?? false,
+        ]);
 
-        $menuData['menu_id'] = $menuId;
-        $menuData['parent_id'] = $parentId;
-        $menuData['target'] ??= '_self';
-        $menuData['parameters'] ??= [];
-
-        if (($menuData['type'] ?? null) === 'route') {
-            $menuData['route_parameters'] ??= [];
-        }
-
-        $menuItem = MenuItem::create($menuData);
-
-        foreach ($children as $childData) {
-            $this->createMenuItem($menuId, $childData, $menuItem->id);
+        foreach ($data['children'] ?? [] as $child) {
+            $this->createMenuItem($menuId, $child, $item->id);
         }
     }
 }

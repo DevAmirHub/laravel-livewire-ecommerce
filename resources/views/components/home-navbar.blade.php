@@ -3,23 +3,23 @@
     <div class="bg-blue-600 text-white py-2">
         <div class="container mx-auto px-4 flex justify-between items-center">
             <div class="flex items-center space-x-4">
-                <a href="mailto:support@example.com" class="text-sm hover:text-blue-200 flex items-center">
+                <a href="mailto:support@asankala.ir" class="text-sm hover:text-blue-200 flex items-center">
                     <svg class="h-4 w-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
                     </svg>
-                    support@example.com
+                    support@asankala.ir
                 </a>
                 <a href="tel:+1234567890" class="text-sm hover:text-blue-200 flex items-center">
                     <svg class="h-4 w-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
                     </svg>
-                    (123) 456-7890
+                    ۰۲۱-۹۱۰۰۰۰۰۰
                 </a>
             </div>
             <div class="flex items-center space-x-4">
                 @guest
-                    <a href="{{ route('login') }}" class="text-sm hover:text-blue-200">Login</a>
-                    <a href="{{ route('register') }}" class="text-sm hover:text-blue-200">Register</a>
+                    <a href="{{ route('login') }}" class="text-sm hover:text-blue-200">{{ __('shop.nav.login') }}</a>
+                    <a href="{{ route('register') }}" class="text-sm hover:text-blue-200">{{ __('shop.nav.register') }}</a>
                 @else
                     <div class="relative group">
                         <button class="text-sm hover:text-blue-200 flex items-center">
@@ -29,13 +29,13 @@
                             </svg>
                         </button>
                         <div class="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-10 hidden group-hover:block">
-                            <a href="{{ route('profile.show') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Profile</a>
-                            <a href="{{ route('orders.index') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">My Orders</a>
-                            <a href="{{ route('wishlist.index') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Wishlist</a>
+                            <a href="{{ route('profile.show') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">{{ __('shop.nav.profile') }}</a>
+                            <a href="{{ route('orders.index') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">{{ __('shop.nav.my_orders') }}</a>
+                            <a href="{{ route('wishlist.index') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">{{ __('shop.nav.wishlist') }}</a>
                             <form method="POST" action="{{ route('logout') }}">
                                 @csrf
                                 <button type="submit" class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
-                                    Logout
+                                    {{ __('shop.nav.logout') }}
                                 </button>
                             </form>
                         </div>
@@ -64,13 +64,13 @@
                         </div>
                         <input type="text" 
                                name="search" 
-                               placeholder="Search for products, brands, categories..." 
+                               placeholder="{{ __('shop.nav.search_placeholder') }}" 
                                class="search-input"
                                autocomplete="off"
                                id="search-input">
                         <button type="submit" 
-                                class="absolute right-2 top-1/2 transform -translate-y-1/2 btn btn-primary btn-sm">
-                            Search
+                                class="absolute end-2 top-1/2 transform -translate-y-1/2 btn btn-primary btn-sm">
+                            {{ __('shop.nav.search') }}
                         </button>
 
                         <!-- Search Suggestions Dropdown -->
@@ -87,7 +87,7 @@
                 <!-- Wishlist -->
                 <a href="{{ route('wishlist.index') }}" 
                    class="relative p-2 text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-all duration-200 group"
-                   data-tooltip="Wishlist">
+                   data-tooltip="{{ __('shop.nav.wishlist') }}">
                     <svg class="h-6 w-6 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
                     </svg>
@@ -99,7 +99,7 @@
                 <!-- Shopping Cart -->
                 <a href="{{ route('cart.index') }}" 
                     class="relative p-2 text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-all duration-200 group"
-                    data-tooltip="Shopping Cart">
+                    data-tooltip="{{ __('shop.nav.cart') }}">
                     <svg class="h-6 w-6 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.5 5M7 13l2.5 5m0 0h8"></path>
                     </svg>
@@ -113,7 +113,7 @@
                 @auth
                     <div class="relative dropdown">
                         <button class="flex items-center p-2 text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-all duration-200"
-                                data-tooltip="Account">
+                                data-tooltip="{{ __('shop.nav.account') }}">
                             <div class="h-8 w-8 bg-blue-100 rounded-full flex items-center justify-center">
                                 <span class="text-sm font-medium text-blue-600">
                                     {{ substr(Auth::user()->name, 0, 1) }}
@@ -126,19 +126,19 @@
                                     <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
                                     </svg>
-                                    Profile
+                                    {{ __('shop.nav.profile') }}
                                 </a>
                                 <a href="{{ route('orders.index') }}" class="dropdown-item">
                                     <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
                                     </svg>
-                                    My Orders
+                                    {{ __('shop.nav.my_orders') }}
                                 </a>
                                 <a href="{{ route('wishlist.index') }}" class="dropdown-item">
                                     <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
                                     </svg>
-                                    Wishlist
+                                    {{ __('shop.nav.wishlist') }}
                                 </a>
                                 <hr class="my-1">
                                 <form method="POST" action="{{ route('logout') }}">
@@ -147,16 +147,18 @@
                                         <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
                                         </svg>
-                                        Logout
+                                        {{ __('shop.nav.logout') }}
                                     </button>
                                 </form>
                             </div>
                         </div>
                     </div>
                 @else
-                    <a href="{{ route('login') }}" 
-                       class="btn btn-secondary btn-sm">
-                        Login
+                    <a href="{{ route('login') }}" class="btn btn-secondary btn-sm">
+                        {{ __('shop.nav.login') }}
+                    </a>
+                    <a href="{{ route('register') }}" class="btn btn-primary btn-sm">
+                        {{ __('shop.nav.register') }}
                     </a>
                 @endauth
 
@@ -182,13 +184,13 @@
                     </div>
                     <input type="text" 
                            name="search" 
-                           placeholder="Search products..." 
+                           placeholder="{{ __('shop.nav.search_placeholder') }}" 
                            class="search-input pr-20"
                            autocomplete="off"
                            id="mobile-search-input">
                     <button type="submit" 
                             class="absolute right-2 top-1/2 transform -translate-y-1/2 btn btn-primary btn-sm">
-                        Search
+                        {{ __('shop.nav.search') }}
                     </button>
                 </form>
             </div>
@@ -198,16 +200,16 @@
         <div id="mobile-menu" class="hidden md:hidden mt-4 bg-white border-t border-gray-200 py-4">
             <div class="space-y-2">
                 @guest
-                    <a href="{{ route('login') }}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-md">Login</a>
-                    <a href="{{ route('register') }}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-md">Register</a>
+                    <a href="{{ route('login') }}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-md">{{ __('shop.nav.login') }}</a>
+                    <a href="{{ route('register') }}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-md">{{ __('shop.nav.register') }}</a>
                 @else
-                    <a href="{{ route('profile.show') }}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-md">Profile</a>
-                    <a href="{{ route('orders.index') }}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-md">My Orders</a>
-                    <a href="{{ route('wishlist.index') }}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-md">Wishlist</a>
+                    <a href="{{ route('profile.show') }}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-md">{{ __('shop.nav.profile') }}</a>
+                    <a href="{{ route('orders.index') }}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-md">{{ __('shop.nav.my_orders') }}</a>
+                    <a href="{{ route('wishlist.index') }}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-md">{{ __('shop.nav.wishlist') }}</a>
                     <form method="POST" action="{{ route('logout') }}" class="mt-2">
                         @csrf
                         <button type="submit" class="block w-full text-left px-4 py-2 text-red-600 hover:bg-red-50 rounded-md">
-                            Logout
+                            {{ __('shop.nav.logout') }}
                         </button>
                     </form>
                 @endguest
@@ -233,7 +235,23 @@
     }
 </style>
 
+@php
+    $shopUi = [
+        'searching' => __('shop.nav_ui.searching'),
+        'no_results' => __('shop.nav_ui.no_results'),
+        'items_count' => __('shop.nav_ui.items_count'),
+        'adding' => __('shop.nav_ui.adding'),
+        'added' => __('shop.nav_ui.added'),
+        'quick_view' => __('shop.nav_ui.quick_view'),
+        'loading_product' => __('shop.nav_ui.loading_product'),
+        'quick_view_title' => __('shop.nav_ui.quick_view_title'),
+        'wishlist_added' => __('shop.nav_ui.wishlist_added'),
+        'add_to_cart' => __('shop.product.add_to_cart'),
+    ];
+@endphp
 <script>
+    const shopUi = @json($shopUi);
+
     document.addEventListener('DOMContentLoaded', function() {
         // Enhanced Mobile Menu Toggle
         const mobileMenuButton = document.getElementById('mobile-menu-button');
@@ -335,19 +353,20 @@
             container.innerHTML = `
                 <div class="p-4 text-center">
                     <div class="spinner mx-auto mb-2"></div>
-                    <span class="text-sm text-gray-500">Searching...</span>
+                    <span class="text-sm text-gray-500">${shopUi.searching}</span>
                 </div>
             `;
             container.classList.remove('hidden');
 
-            // Simulate API call (replace with actual endpoint)
             setTimeout(() => {
                 const suggestions = [
-                    { type: 'product', name: 'iPhone 15 Pro', category: 'Electronics' },
-                    { type: 'product', name: 'Samsung Galaxy S24', category: 'Electronics' },
-                    { type: 'category', name: 'Electronics', count: 150 },
-                    { type: 'brand', name: 'Apple', count: 45 }
-                ].filter(item => item.name.toLowerCase().includes(query.toLowerCase()));
+                    { type: 'product', name: 'گوشی سامسونگ Galaxy A55', category: 'گوشی و موبایل' },
+                    { type: 'product', name: 'لپ‌تاپ ایسوس Vivobook 15', category: 'لپ‌تاپ' },
+                    { type: 'product', name: 'ایرباد سامسونگ Galaxy Buds FE', category: 'هندزفری و ایرباد' },
+                    { type: 'category', name: 'هدفون', count: 3 },
+                    { type: 'category', name: 'لوازم جانبی کامپیوتر', count: 4 },
+                    { type: 'brand', name: 'آسان کالا', count: 24 }
+                ].filter(item => item.name.includes(query) || (item.category && item.category.includes(query)));
 
                 if (suggestions.length > 0) {
                     container.innerHTML = suggestions.map(suggestion => {
@@ -358,7 +377,7 @@
                                 <div class="ml-3">
                                     <div class="text-sm font-medium text-gray-900">${suggestion.name}</div>
                                     ${suggestion.category ? `<div class="text-xs text-gray-500">${suggestion.category}</div>` : ''}
-                                    ${suggestion.count ? `<div class="text-xs text-gray-500">${suggestion.count} items</div>` : ''}
+                                    ${suggestion.count ? `<div class="text-xs text-gray-500">${shopUi.items_count.replace(':count', suggestion.count)}</div>` : ''}
                                 </div>
                             </a>
                         `;
@@ -369,7 +388,7 @@
                             <svg class="w-8 h-8 mx-auto mb-2 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                             </svg>
-                            <span class="text-sm">No results found for "${query}"</span>
+                            <span class="text-sm">${shopUi.no_results.replace(':query', query)}</span>
                         </div>
                     `;
                 }
@@ -394,11 +413,11 @@
         // Cart Animation
         window.addToCartAnimation = function(button) {
             const originalText = button.innerHTML;
-            button.innerHTML = '<span class="spinner mr-2"></span>Adding...';
+            button.innerHTML = '<span class="spinner mr-2"></span>' + shopUi.adding;
             button.disabled = true;
 
             setTimeout(() => {
-                button.innerHTML = '<svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Added!';
+                button.innerHTML = '<svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>' + shopUi.added;
                 button.classList.remove('btn-primary');
                 button.classList.add('btn-success');
 
@@ -420,7 +439,7 @@
                 <div class="modal-content max-w-4xl">
                     <div class="p-6">
                         <div class="flex justify-between items-center mb-4">
-                            <h3 class="text-lg font-semibold">Quick View</h3>
+                            <h3 class="text-lg font-semibold">${shopUi.quick_view}</h3>
                             <button onclick="this.closest('.modal-overlay').remove()" class="text-gray-400 hover:text-gray-600">
                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
@@ -429,7 +448,7 @@
                         </div>
                         <div class="text-center py-8">
                             <div class="spinner mx-auto mb-4"></div>
-                            <p class="text-gray-500">Loading product details...</p>
+                            <p class="text-gray-500">${shopUi.loading_product}</p>
                         </div>
                     </div>
                 </div>
@@ -441,7 +460,7 @@
                 modal.querySelector('.modal-content').innerHTML = `
                     <div class="p-6">
                         <div class="flex justify-between items-center mb-6">
-                            <h3 class="text-xl font-semibold">Product Quick View</h3>
+                            <h3 class="text-xl font-semibold">${shopUi.quick_view_title}</h3>
                             <button onclick="this.closest('.modal-overlay').remove()" class="text-gray-400 hover:text-gray-600">
                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
@@ -453,10 +472,10 @@
                                 <img src="/images/placeholder.png" alt="Product" class="w-full h-64 object-cover rounded-lg">
                             </div>
                             <div>
-                                <h4 class="text-lg font-semibold mb-2">Sample Product</h4>
-                                <p class="text-gray-600 mb-4">This is a sample product description for the quick view modal.</p>
-                                <div class="text-2xl font-bold text-blue-600 mb-4">$99.99</div>
-                                <button class="btn btn-primary w-full">Add to Cart</button>
+                                <h4 class="text-lg font-semibold mb-2">لپ‌تاپ ایسوس Vivobook 15</h4>
+                                <p class="text-gray-600 mb-4">پردازنده i5 نسل ۱۳، ۱۶ گیگ رم — نمونه نمایشی آسان‌کالا.</p>
+                                <div class="text-2xl font-bold text-blue-600 mb-4">۳۸٬۵۰۰٬۰۰۰ تومان</div>
+                                <button class="btn btn-primary w-full">${shopUi.add_to_cart}</button>
                             </div>
                         </div>
                     </div>
@@ -474,7 +493,7 @@
                     <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
                         <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
                     </svg>
-                    Added to wishlist!
+                    ${shopUi.wishlist_added}
                 </div>
             `;
             document.body.appendChild(message);

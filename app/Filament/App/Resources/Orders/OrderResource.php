@@ -28,6 +28,12 @@ class OrderResource extends Resource
 
     protected static ?int $navigationSort = 2;
 
+    protected static ?string $modelLabel = 'سفارش';
+
+    protected static ?string $pluralModelLabel = 'سفارش‌ها';
+
+    protected static ?string $navigationLabel = 'سفارش‌ها';
+
     public static function form(Schema $schema): Schema
     {
         return $schema->components([

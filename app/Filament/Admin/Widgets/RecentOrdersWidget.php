@@ -15,30 +15,30 @@ class RecentOrdersWidget extends BaseWidget
     public function table(Table $table): Table
     {
         return $table
-            ->heading('Recent Orders')
+            ->heading(__('admin.recent_orders'))
             ->query(
                 Order::query()->with('customer')->orderByDesc('order_date')->limit(10)
             )
             ->columns([
                 Tables\Columns\TextColumn::make('id')
-                    ->label('Order ID')
+                    ->label(__('admin.order_id'))
                     ->sortable(),
                 Tables\Columns\TextColumn::make('customer.first_name')
-                    ->label('Customer')
-                    ->formatStateUsing(fn ($record) => $record->customer 
-                        ? $record->customer->first_name . ' ' . $record->customer->last_name 
-                        : 'Guest')
+                    ->label(__('admin.customer'))
+                    ->formatStateUsing(fn ($record) => $record->customer
+                        ? $record->customer->first_name.' '.$record->customer->last_name
+                        : 'مهمان')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('order_date')
-                    ->label('Date')
+                    ->label(__('admin.date'))
                     ->dateTime()
                     ->sortable(),
                 Tables\Columns\TextColumn::make('total_amount')
-                    ->label('Total')
-                    ->money('USD')
+                    ->label(__('admin.total'))
+                    ->formatStateUsing(fn ($state) => format_price($state))
                     ->sortable(),
                 Tables\Columns\TextColumn::make('payment_status')
-                    ->label('Payment')
+                    ->label(__('admin.payment'))
                     ->badge()
                     ->color(fn (string $state): string => match ($state) {
                         'paid' => 'success',
@@ -47,7 +47,7 @@ class RecentOrdersWidget extends BaseWidget
                         default => 'gray',
                     }),
                 Tables\Columns\TextColumn::make('shipping_status')
-                    ->label('Shipping')
+                    ->label(__('admin.shipping'))
                     ->badge()
                     ->color(fn (string $state): string => match ($state) {
                         'delivered' => 'success',

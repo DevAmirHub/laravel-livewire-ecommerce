@@ -3,56 +3,56 @@
 namespace Database\Seeders\DummyData;
 
 use App\Models\ProductCategory;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class ProductCategorySeeder extends Seeder
 {
     /**
-     * Define the product categories to seed.
-     * Each category can be easily customized or extended.
+     * دسته‌بندی‌های فروشگاه دیجیتال آسان‌کالا
      */
     private array $categories = [
         [
-            'name' => 'Electronics',
-            'slug' => 'electronics',
-            'description' => 'Gadgets, devices, and home appliances.',
+            'name' => 'لپ‌تاپ',
+            'slug' => 'laptops',
+            'description' => 'لپ‌تاپ‌های اداری، دانشجویی و گیمینگ با گارانتی معتبر.',
         ],
         [
-            'name' => 'Clothing',
-            'slug' => 'clothing',
-            'description' => 'Men\'s, women\'s, and kids\' fashion.',
+            'name' => 'گوشی موبایل',
+            'slug' => 'smartphones',
+            'description' => 'گوشی‌های هوشمند اندروید و iOS با ارسال سریع.',
         ],
         [
-            'name' => 'Books',
-            'slug' => 'books',
-            'description' => 'Fiction, non-fiction, and educational books.',
+            'name' => 'هدفون',
+            'slug' => 'headphones',
+            'description' => 'هدفون wired و wireless با نویزکنسلینگ و کیفیت صدای بالا.',
         ],
         [
-            'name' => 'Home & Living',
-            'slug' => 'home',
-            'description' => 'Furniture, decor, and essentials for every room.',
+            'name' => 'هندزفری و ایرباد',
+            'slug' => 'earbuds',
+            'description' => 'ایرباد و هندزفری بلوتوثی سبک برای استفاده روزمره.',
         ],
         [
-            'name' => 'Beauty',
-            'slug' => 'beauty',
-            'description' => 'Skincare, cosmetics, and personal care products.',
+            'name' => 'لوازم جانبی کامپیوتر',
+            'slug' => 'computer-accessories',
+            'description' => 'ماوس، کیبورد، هاب، کابل و لوازم جانبی میز کار.',
         ],
         [
-            'name' => 'Sports',
-            'slug' => 'sports',
-            'description' => 'Sporting goods, fitness gear, and outdoor equipment.',
+            'name' => 'تبلت',
+            'slug' => 'tablets',
+            'description' => 'تبلت‌های اندروید و iPad برای کار و سرگرمی.',
         ],
         [
-            'name' => 'Toys',
-            'slug' => 'toys',
-            'description' => 'Kids toys, games, and family entertainment.',
+            'name' => 'مانیتور',
+            'slug' => 'monitors',
+            'description' => 'مانیتورهای اداری و گیمینگ با پنل IPS و نرخ تازه‌سازی بالا.',
+        ],
+        [
+            'name' => 'نرم‌افزار و اشتراک',
+            'slug' => 'software',
+            'description' => 'لایسنس آنتی‌ویروس، آفیس، ویندوز و اشتراک‌های دیجیتال.',
         ],
     ];
 
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
         foreach ($this->categories as $category) {

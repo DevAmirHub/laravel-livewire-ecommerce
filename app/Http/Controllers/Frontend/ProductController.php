@@ -89,6 +89,7 @@ class ProductController extends Controller
 
     public function show(Product $product)
     {
+        $product->load('category');
         // // Track browsing history
         // if (auth()->check()) {
         //     BrowsingHistory::create([

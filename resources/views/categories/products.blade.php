@@ -1,10 +1,12 @@
 @extends('layouts.app')
 
+@section('title', __('shop.category.products_in', ['name' => $category->name]))
+
 @section('content')
 <div class="container mx-auto px-4 py-8">
     <div class="mb-6">
         <nav class="text-sm text-gray-500 mb-2">
-            <a href="{{ route('categories.index') }}" class="hover:text-blue-600">Categories</a>
+            <a href="{{ route('categories.index') }}" class="hover:text-blue-600">{{ __('shop.category_page.breadcrumb_categories') }}</a>
             <span class="mx-2">/</span>
             <span class="text-gray-900">{{ $category->name }}</span>
         </nav>
@@ -15,15 +17,15 @@
     </div>
 
     <div class="flex justify-between items-center mb-4">
-        <p class="text-gray-500">{{ $products->total() }} products</p>
+        <p class="text-gray-500">{{ __('shop.category_list.products_count', ['count' => $products->total()]) }}</p>
         <form method="GET" action="{{ route('categories.products', $category) }}">
             <select name="sort" class="border border-gray-300 rounded-md p-2 text-sm" onchange="this.form.submit()">
-                <option value="">Sort by</option>
-                <option value="price" {{ request('sort') == 'price' ? 'selected' : '' }}>Price: Low to High</option>
-                <option value="-price" {{ request('sort') == '-price' ? 'selected' : '' }}>Price: High to Low</option>
-                <option value="name" {{ request('sort') == 'name' ? 'selected' : '' }}>Name: A to Z</option>
-                <option value="-name" {{ request('sort') == '-name' ? 'selected' : '' }}>Name: Z to A</option>
-                <option value="-created_at" {{ request('sort') == '-created_at' ? 'selected' : '' }}>Latest</option>
+                <option value="">{{ __('shop.products_page.sort_by') }}</option>
+                <option value="price" {{ request('sort') == 'price' ? 'selected' : '' }}>{{ __('shop.products_page.sort_price_asc') }}</option>
+                <option value="-price" {{ request('sort') == '-price' ? 'selected' : '' }}>{{ __('shop.products_page.sort_price_desc') }}</option>
+                <option value="name" {{ request('sort') == 'name' ? 'selected' : '' }}>{{ __('shop.products_page.sort_name_asc') }}</option>
+                <option value="-name" {{ request('sort') == '-name' ? 'selected' : '' }}>{{ __('shop.products_page.sort_name_desc') }}</option>
+                <option value="-created_at" {{ request('sort') == '-created_at' ? 'selected' : '' }}>{{ __('shop.products_page.sort_latest') }}</option>
             </select>
         </form>
     </div>
@@ -45,13 +47,13 @@
                         </a>
                         <p class="text-sm text-gray-500 mb-3 line-clamp-2">{{ $product->short_description ?? $product->description }}</p>
                         <div class="flex items-center justify-between">
-                            <span class="text-2xl font-bold text-gray-900">${{ number_format($product->price, 2) }}</span>
+                            <span class="text-2xl font-bold text-gray-900">{{ format_price($product->price) }}</span>
                             <form action="{{ route('cart.add', $product) }}" method="POST">
                                 @csrf
                                 <button type="submit"
-                                        class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-4 py-2 text-center"
+                                        class="text-white bg-blue-700 hover:bg-blue-800 font-medium rounded-lg text-sm px-4 py-2"
                                         {{ $product->inventory_count <= 0 ? 'disabled' : '' }}>
-                                    {{ $product->inventory_count <= 0 ? 'Out of Stock' : 'Add to Cart' }}
+                                    {{ $product->inventory_count <= 0 ? __('shop.product.out_of_stock') : __('shop.product.add_to_cart') }}
                                 </button>
                             </form>
                         </div>
@@ -60,7 +62,7 @@
             @endforeach
         @else
             <div class="col-span-3">
-                <p class="text-gray-500">No products available in this category.</p>
+                <p class="text-gray-500">{{ __('shop.products_page.no_results') }}</p>
             </div>
         @endif
     </div>

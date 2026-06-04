@@ -1,8 +1,10 @@
 @extends('layouts.app')
 
+@section('title', __('shop.category_list.title'))
+
 @section('content')
 <div class="container mx-auto px-4 py-8">
-    <h1 class="text-2xl font-bold mb-6">Product Categories</h1>
+    <h1 class="text-2xl font-bold mb-6">{{ __('shop.category_list.title') }}</h1>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         @if($categories->count() > 0)
             @foreach($categories as $category)
@@ -10,13 +12,13 @@
                     <div class="card card-hover p-6 h-full">
                         <h5 class="text-xl font-semibold text-gray-900 group-hover:text-blue-600 transition-colors mb-2">{{ $category->name }}</h5>
                         <p class="text-gray-600 mb-3">{{ $category->description }}</p>
-                        <p class="text-sm text-gray-500">{{ $category->products_count }} Products</p>
+                        <p class="text-sm text-gray-500">{{ __('shop.category_list.products_count', ['count' => $category->products_count]) }}</p>
                     </div>
                 </a>
             @endforeach
         @else
             <div class="col-span-3">
-                <p class="text-gray-500">No categories available.</p>
+                <p class="text-gray-500">{{ __('shop.category_list.no_categories') }}</p>
             </div>
         @endif
     </div>

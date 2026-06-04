@@ -28,6 +28,7 @@ class Product extends Model implements Orderable
         'long_description',
         'price',
         'category_id',
+        'is_featured',
         'featured_image',
         'inventory_count',
         'low_stock_threshold',

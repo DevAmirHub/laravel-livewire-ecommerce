@@ -4,163 +4,71 @@ namespace Database\Seeders\DummyData;
 
 use App\Models\Product;
 use App\Models\ProductCategory;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-
 class ProductSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-         // Fetch categories by slug to avoid hardcoding IDs
-         $electronicsCategory = ProductCategory::where('slug', 'electronics')->first();
-         $clothingCategory = ProductCategory::where('slug', 'clothing')->first();
-         $booksCategory = ProductCategory::where('slug', 'books')->first();
-         $homeKitchenCategory = ProductCategory::where('slug', 'home')->first();
-         $sportsOutdoorsCategory = ProductCategory::where('slug', 'sports')->first();
-         $healthBeautyCategory = ProductCategory::where('slug', 'beauty')->first();
-         $toysGamesCategory = ProductCategory::where('slug', 'toys')->first();
- 
-         // Products for Electronics
-         Product::factory()->create([
-             'name' => 'Smartphone', 
-             'category_id' => $electronicsCategory->id, 
-             'price' => 699.99, 
-             'short_description' => 'Latest model smartphone with 5G.',
-         ]);
-         Product::factory()->create([
-             'name' => 'Laptop', 
-             'category_id' => $electronicsCategory->id, 
-             'price' => 999.99, 
-             'short_description' => 'Lightweight laptop for everyday use.'
-         ]);
-         Product::factory()->create([
-             'name' => 'Bluetooth Speaker', 
-             'category_id' => $electronicsCategory->id, 
-             'price' => 49.99, 
-             'short_description' => 'Portable speaker with excellent sound.'
-         ]);
- 
-         // Products for Clothing
-         Product::factory()->create([
-             'name' => 'T-Shirt', 
-             'category_id' => $clothingCategory->id, 
-             'price' => 19.99, 
-             'short_description' => 'Cotton T-shirt available in various colors.'
-         ]);
-         Product::factory()->create([
-             'name' => 'Jeans', 
-             'category_id' => $clothingCategory->id, 
-             'price' => 39.99, 
-             'short_description' => 'Slim-fit denim jeans.'
-         ]);
-         Product::factory()->create([
-             'name' => 'Jacket', 
-             'category_id' => $clothingCategory->id, 
-             'price' => 79.99, 
-             'short_description' => 'Water-resistant windbreaker.'
-         ]);
- 
-         // Products for Books
-         Product::factory()->create([
-             'name' => 'Science Fiction Novel', 
-             'category_id' => $booksCategory->id, 
-             'price' => 12.99, 
-             'short_description' => 'Best-selling sci-fi adventure.'
-         ]);
-         Product::factory()->create([
-             'name' => 'Cookbook', 
-             'category_id' => $booksCategory->id, 
-             'price' => 29.99, 
-             'short_description' => 'Recipes for healthy eating.'
-         ]);
-         Product::factory()->create([
-             'name' => 'Children\'s Storybook', 
-             'category_id' => $booksCategory->id, 
-             'price' => 9.99, 
-             'short_description' => 'A fun and educational children’s book.'
-         ]);
- 
-         // Products for Home & Kitchen
-         Product::factory()->create([
-             'name' => 'Blender', 
-             'category_id' => $homeKitchenCategory->id, 
-             'price' => 49.99, 
-             'short_description' => 'High-powered blender for smoothies.'
-         ]);
-         Product::factory()->create([
-             'name' => 'Non-stick Pan', 
-             'category_id' => $homeKitchenCategory->id, 
-             'price' => 29.99, 
-             'short_description' => 'Durable non-stick frying pan.'
-         ]);
-         Product::factory()->create([
-             'name' => 'Vacuum Cleaner', 
-             'category_id' => $homeKitchenCategory->id, 
-             'price' => 99.99, 
-             'short_description' => 'Compact vacuum cleaner for small spaces.'
-         ]);
- 
-         // Products for Sports & Outdoors
-         Product::factory()->create([
-             'name' => 'Yoga Mat', 
-             'category_id' => $sportsOutdoorsCategory->id, 
-             'price' => 19.99, 
-             'short_description' => 'Eco-friendly non-slip yoga mat.'
-         ]);
-         Product::factory()->create([
-             'name' => 'Dumbbells Set', 
-             'category_id' => $sportsOutdoorsCategory->id, 
-             'price' => 49.99, 
-             'short_description' => 'Adjustable dumbbell set for home workouts.'
-         ]);
-         Product::factory()->create([
-             'name' => 'Tennis Racket', 
-             'category_id' => $sportsOutdoorsCategory->id, 
-             'price' => 79.99, 
-             'short_description' => 'Professional tennis racket.'
-         ]);
- 
-         // Products for Health & Beauty
-         Product::factory()->create([
-             'name' => 'Moisturizer Cream', 
-             'category_id' => $healthBeautyCategory->id, 
-             'price' => 24.99, 
-             'short_description' => 'Hydrating facial moisturizer.'
-         ]);
-         Product::factory()->create([
-             'name' => 'Shampoo', 
-             'category_id' => $healthBeautyCategory->id, 
-             'price' => 14.99, 
-             'short_description' => 'Sulfate-free shampoo for healthy hair.'
-         ]);
-         Product::factory()->create([
-             'name' => 'Electric Toothbrush', 
-             'category_id' => $healthBeautyCategory->id, 
-             'price' => 39.99, 
-             'short_description' => 'Rechargeable electric toothbrush.'
-         ]);
- 
-         // Products for Toys & Games
-         Product::factory()->create([
-             'name' => 'Building Blocks Set', 
-             'category_id' => $toysGamesCategory->id, 
-             'price' => 29.99, 
-             'short_description' => 'Creative building blocks for kids.'
-         ]);
-         Product::factory()->create([
-             'name' => 'Remote Control Car', 
-             'category_id' => $toysGamesCategory->id, 
-             'price' => 49.99, 
-             'short_description' => 'High-speed remote control car.'
-         ]);
-         Product::factory()->create([
-             'name' => 'Board Game', 
-             'category_id' => $toysGamesCategory->id, 
-             'price' => 19.99, 
-             'short_description' => 'Fun family board game.'
-         ]);
-     }
+        $categories = ProductCategory::query()->pluck('id', 'slug');
+
+        $products = [
+            // لپ‌تاپ
+            ['slug' => 'asus-vivobook-15', 'name' => 'لپ‌تاپ ایسوس Vivobook 15', 'category' => 'laptops', 'price' => 38500000, 'short_description' => 'پردازنده i5 نسل ۱۳، ۱۶ گیگ رم، SSD ۵۱۲ گیگ.', 'is_featured' => true],
+            ['slug' => 'lenovo-ideapad-slim', 'name' => 'لپ‌تاپ لنوو IdeaPad Slim 5', 'category' => 'laptops', 'price' => 42800000, 'short_description' => 'نمایشگر ۱۵.۶ اینچ FHD، مناسب کار و تحصیل.', 'is_featured' => true],
+            ['slug' => 'hp-15s-fhd', 'name' => 'لپ‌تاپ اچ‌پی 15s', 'category' => 'laptops', 'price' => 31200000, 'short_description' => 'سبک و اقتصادی با باتری طولانی.'],
+
+            // گوشی
+            ['slug' => 'samsung-galaxy-a55', 'name' => 'گوشی سامسونگ Galaxy A55', 'category' => 'smartphones', 'price' => 22400000, 'short_description' => 'صفحه ۶.۶ اینچ، دوربین ۵۰ مگاپیکسل، ۵G.', 'is_featured' => true],
+            ['slug' => 'xiaomi-redmi-note-13', 'name' => 'گوشی شیائومی Redmi Note 13', 'category' => 'smartphones', 'price' => 15800000, 'short_description' => 'شارژ سریع ۶۷ وات، حافظه ۲۵۶ گیگ.'],
+            ['slug' => 'iphone-13-renewed', 'name' => 'گوشی آیفون 13 (بازسازی‌شده)', 'category' => 'smartphones', 'price' => 35600000, 'short_description' => 'گرید A، گارانتی ۶ ماهه آسان‌کالا.'],
+
+            // هدفون
+            ['slug' => 'sony-wh-ch520', 'name' => 'هدفون سونی WH-CH520', 'category' => 'headphones', 'price' => 3200000, 'short_description' => 'بلوتوث ۵.۳، تا ۵۰ ساعت پخش موسیقی.'],
+            ['slug' => 'jbl-tune-770nc', 'name' => 'هدفون JBL Tune 770NC', 'category' => 'headphones', 'price' => 8900000, 'short_description' => 'نویزکنسلینگ فعال، باس قوی.'],
+            ['slug' => 'audio-technica-m20x', 'name' => 'هدفون Audio-Technica M20x', 'category' => 'headphones', 'price' => 4500000, 'short_description' => 'مانیتورینگ استودیویی، سیمی.'],
+
+            // هندزفری
+            ['slug' => 'samsung-galaxy-buds-fe', 'name' => 'ایرباد سامسونگ Galaxy Buds FE', 'category' => 'earbuds', 'price' => 4200000, 'short_description' => 'نویزکنسلینگ، مناسب اندروید.'],
+            ['slug' => 'apple-airpods-3', 'name' => 'ایرباد اپل AirPods نسل ۳', 'category' => 'earbuds', 'price' => 7800000, 'short_description' => 'فضای صوتی شخصی‌سازی‌شده، مقاوم در برابر عرق.'],
+            ['slug' => 'xiaomi-redmi-buds-5', 'name' => 'هندزفری شیائومی Redmi Buds 5', 'category' => 'earbuds', 'price' => 1850000, 'short_description' => 'کیفیت صدای HD، باتری ۳۰ ساعته با کیس.'],
+
+            // لوازم جانبی
+            ['slug' => 'logitech-mx-master-3s', 'name' => 'ماوس Logitech MX Master 3S', 'category' => 'computer-accessories', 'price' => 5200000, 'short_description' => 'ارگونومیک، مناسب طراحی و برنامه‌نویسی.'],
+            ['slug' => 'keychron-k2-keyboard', 'name' => 'کیبورد Keychron K2', 'category' => 'computer-accessories', 'price' => 4100000, 'short_description' => 'مکانیکال، سوییچ Gateron، بی‌سیم.'],
+            ['slug' => 'ugreen-usb-c-hub', 'name' => 'هاب USB-C یوگرین ۷ پورت', 'category' => 'computer-accessories', 'price' => 1650000, 'short_description' => 'HDMI، USB 3.0 و کارت‌خوان SD.'],
+            ['slug' => 'baseus-65w-charger', 'name' => 'شارژر ۶۵ وات Baseus GaN', 'category' => 'computer-accessories', 'price' => 1280000, 'short_description' => 'شارژ سریع لپ‌تاپ و موبایل همزمان.'],
+
+            // تبلت
+            ['slug' => 'samsung-tab-a9', 'name' => 'تبلت سامسونگ Galaxy Tab A9', 'category' => 'tablets', 'price' => 9800000, 'short_description' => 'صفحه ۸.۷ اینچ، مناسب مطالعه و ویدیو.'],
+            ['slug' => 'ipad-10th-gen', 'name' => 'تبلت آیپد نسل ۱۰', 'category' => 'tablets', 'price' => 24500000, 'short_description' => 'چیپ A14، پشتیبانی از Apple Pencil.'],
+
+            // مانیتور
+            ['slug' => 'lg-24mp400', 'name' => 'مانیتور LG 24MP400 ۲۴ اینچ', 'category' => 'monitors', 'price' => 7200000, 'short_description' => 'Full HD، فریم باریک، IPS.'],
+            ['slug' => 'msi-g2412', 'name' => 'مانیتور گیمینگ MSI G2412', 'category' => 'monitors', 'price' => 11500000, 'short_description' => '۱۴۴ هرتز، ۱ میلی‌ثانیه پاسخ.'],
+
+            // نرم‌افزار
+            ['slug' => 'microsoft-365-personal', 'name' => 'اشتراک Microsoft 365 Personal', 'category' => 'software', 'price' => 2400000, 'short_description' => '۱ ساله، ورد، اکسل، پاورپوینت و ۱ ترابایت OneDrive.', 'is_featured' => true],
+            ['slug' => 'kaspersky-total-security', 'name' => 'آنتی‌ویروس Kaspersky Total Security', 'category' => 'software', 'price' => 890000, 'short_description' => 'لایسنس ۱ ساله، ۳ دستگاه.'],
+            ['slug' => 'windows-11-pro-oem', 'name' => 'لایسنس Windows 11 Pro OEM', 'category' => 'software', 'price' => 4500000, 'short_description' => 'فعال‌سازی آنلاین، مخصوص ساخت سیستم جدید.'],
+            ['slug' => 'adobe-photoshop-1y', 'name' => 'اشتراک Adobe Photoshop یک‌ساله', 'category' => 'software', 'price' => 6200000, 'short_description' => 'نسخه ابری با به‌روزرسانی خودکار.'],
+        ];
+
+        foreach ($products as $data) {
+            $categoryId = $categories[$data['category']] ?? null;
+            if (! $categoryId) {
+                continue;
+            }
+
+            Product::factory()->create([
+                'name' => $data['name'],
+                'slug' => $data['slug'],
+                'category_id' => $categoryId,
+                'price' => $data['price'],
+                'short_description' => $data['short_description'],
+                'long_description' => $data['short_description'].' محصول فروشگاه دیجیتال آسان‌کالا با پشتیبانی فارسی و ارسال به سراسر کشور.',
+                'is_featured' => $data['is_featured'] ?? false,
+                'inventory_count' => fake()->numberBetween(5, 50),
+            ]);
+        }
+    }
 }
